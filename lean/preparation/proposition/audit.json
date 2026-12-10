@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Distance zero represents the diagonal and distance one represents the next column. Both occur for every natural row.",
+      "clause": "array-domain",
+      "conclusion": "The function has one rational entry per allowed array position. At row zero the distance is the original column index.",
+      "definitions": "The array takes rational values. The two natural arguments of curtzA189733Triangle represent the row and the distance from the diagonal.",
+      "dependencies": "The coordinate change uses addition of natural numbers. The target imports Mathlib.Data.Rat.Lemmas for rationals.",
+      "hypotheses": "The upper triangle uses 0 ≤ m ≤ n. Every input of the Lean function meets that bound after the coordinate change.",
+      "nonvacuity": "The pair m = n = 0 is an allowed position, and every natural row has a diagonal entry.",
+      "quantifiers": "The manuscript binds nonnegative row and column indices with m at most n. Giving the row m and a natural distance determines exactly one of those pairs through n = m + distance.",
+      "scope_and_credit": "The OEIS sequence title and MAPLE definition supply the relevant part of Curtz's array. Its first row lies wholly in that part.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first case includes B(0,0)=0. The adjacent case starts one column to the right.",
+      "clause": "diagonal",
+      "conclusion": "OEIS gives B(n,n)=0. Lean fixes curtzA189733Triangle m 0 to zero for every m.",
+      "definitions": "At the position (m,m), the distance is zero and the specified entry is the rational number zero.",
+      "dependencies": "The boundary value is a defining equation over the rational numbers supplied by Mathlib.",
+      "hypotheses": "A natural row index suffices for this boundary value. The two row and column indices agree there.",
+      "nonvacuity": "The case applies at the top left entry and along the whole diagonal of the array.",
+      "quantifiers": "The diagonal clause is imposed for every natural row m, as shown by the wildcard in the distance-zero equation.",
+      "scope_and_credit": "The array rule is part of the OEIS sequence definition. The manuscript carries it into the denominator conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The branch gives B(0,1)=1 and B(1,2)=-1/2, which match the archived display.",
+      "clause": "next-diagonal",
+      "conclusion": "The distance-one branch agrees with OEIS B(n-1,n) after substituting n = m + 1 and using parity.",
+      "definitions": "The numerator (-1) raised to m has the same sign as the source numerator (-1) raised to m + 2. The rational denominator is m + 1.",
+      "dependencies": "The translation uses parity of the two integer exponents and rational division by the positive cast of m + 1.",
+      "hypotheses": "The column condition n = m + 1 guarantees a positive integer divisor for any allowed row m.",
+      "nonvacuity": "Every natural row supplies one such entry and its denominator is positive, including the divisor one at m = 0.",
+      "quantifiers": "For every natural row m, the column n = m + 1 gives distance one and a specified rational entry.",
+      "scope_and_credit": "The source title and MAPLE code give this boundary. The equivalent parity simplification is used in the frozen target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = m+2, the predecessor distances are one and zero. The defining equations cover all greater distances as well.",
+      "clause": "recurrence",
+      "conclusion": "The Lean branch adds exactly the two source entries. Its order of summands agrees with the MAPLE expression and addition is commutative.",
+      "definitions": "The source terms B(m,n-1) and B(m+1,n-1) translate to distances d+1 and d, respectively.",
+      "dependencies": "Both recursive calls decrease the distance. Their rational sum depends only on the two previously specified cases and the recurrence.",
+      "hypotheses": "The guard n ≥ m+2 makes both predecessor columns lie in the upper triangle and puts the entry in the recursive branch.",
+      "nonvacuity": "The first recursive instance occurs at m = 0 and n = 2. It uses B(0,1)=1 and B(1,1)=0.",
+      "quantifiers": "The recurrence holds for all natural m and all columns n = m + d + 2 with d a natural number.",
+      "scope_and_credit": "OEIS defines these upper-triangular values in the title and MAPLE. The denominator target uses the resulting first row.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero value has denominator one. The source starts with a(0)=1 and the archived first-row examples include other zeros.",
+      "clause": "reduced-denominator",
+      "conclusion": "The Lean definition agrees with a(n) = denominator(B(0,n)) in FORMULA and with denom in MAPLE.",
+      "definitions": "Rat.den gives the positive denominator of the rational value in lowest terms. The Lean input triangle 0 n represents B(0,n).",
+      "dependencies": "The target relies on Mathlib's normalized rationals. The fixed proof explicitly uses Rat.den_zero.",
+      "hypotheses": "The index n is natural and the row is zero, so the selected entry lies in the upper triangle.",
+      "nonvacuity": "The rule applies to B(0,0)=0 and to B(0,3)=1/2, yielding a(0)=1 and a(3)=2.",
+      "quantifiers": "The definition of a applies to every natural column n of row zero, as does curtzA189733Denominator.",
+      "scope_and_credit": "The OEIS article specifies the denominator sequence. The separately stated cycle of numerators has its own source location.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero block yields the first six terms 1, 1, 1, 2, 1, 6, as shown in the OEIS data.",
+      "clause": "natural-block-index",
+      "conclusion": "The universal closure requires the entire tuple equality at every block index in the sequence.",
+      "definitions": "The six arguments are consecutive indices 6k through 6k+5. OFFSET identifies zero as the beginning of the sequence.",
+      "dependencies": "The index arithmetic is over natural numbers. The OFFSET and archived data confirm the zero-based indexing.",
+      "hypotheses": "The frozen statement admits every natural block index, including zero.",
+      "nonvacuity": "The natural domain contains zero and all subsequent block indices. Every block falls within the sequence's index domain.",
+      "quantifiers": "The block variable named n in FORMULA is k in the manuscript and Lean. The universal binder covers all natural k.",
+      "scope_and_credit": "The block formulas occur together in Curtz's FORMULA paragraph. The fixed upstream result also accepts arbitrary natural k.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The tuple includes the zero block and has positive right coordinates in every block. The zero entries of the rational row at residues zero and four have denominator one in the fixed proof.",
+      "clause": "six-residue-equality",
+      "conclusion": "The right coordinates are 1, 3k+1, 2k+1, 3k+2, 1, and 6k+6. They match the source after commuting sums and products where needed.",
+      "definitions": "The left coordinates are the reduced first-row denominators. The right coordinates are the six residue formulas in OEIS order.",
+      "dependencies": "Equality of the six-component Lean tuple states all six equalities. The fixed TrureTuring declaration result has exactly that equality after identifying the denominators.",
+      "hypotheses": "Each coordinate uses the same natural block index and the array and denominator definitions already fixed in the statement.",
+      "nonvacuity": "The six indices in each block are distinct, and the zero block is already visible in the published data.",
+      "quantifiers": "For each natural k the six coordinates assert all six equalities at once, covering residues zero through five.",
+      "scope_and_credit": "Paul Curtz is credited for the OEIS conjecture and TrureTuring for the fixed proof. The periodic numerator observation is an independent assertion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "835368950158b486c747e4bd3de1fc3b60ea0c55785f994cf2b8c365dc6a90b5",
+  "repository": "lean4human/L4H-20261210-101213-BCE7-curtz-a189733-denominator-conjecture",
+  "reviewer_operation": "site-review-QdugCthMkBXceVQfKMW4qvzhriNMoi61YKtLMCi7R-k",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived OEIS sequence title, OFFSET, MAPLE definition and FORMULA first paragraph together specify the zero-based upper-triangular rational array and the six conjectured first-row denominators. The diagonal and adjacent column fix the boundary and the recurrence determines the later entries. Taking positive reduced denominators includes the rational zero case. The frozen tuple states all six formulas for every natural block index, including zero. The denominator recurrence at the end of the paragraph follows from the affine formulas in each residue class. The distinct numerator observation occurs in COMMENTS.",
+  "source_digest": "cad9e56ba83ac3f94501a33000b21fc2404602391e5a4dd4979941e716ddae9a",
+  "target_id": "proposition"
+}
