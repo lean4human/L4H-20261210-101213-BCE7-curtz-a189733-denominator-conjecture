@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $B(m,n)$ be the upper triangular array of rational numbers defined for $0\\le m\\le n$ by",
+      "id": "array-domain",
+      "lean_fragment": "def curtzA189733Triangle : ℕ → ℕ → ℚ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "B(m,m)=0",
+      "id": "diagonal",
+      "lean_fragment": "  | _, 0 => 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "B(m,m+1)=\\frac{(-1)^m}{m+1}",
+      "id": "next-diagonal",
+      "lean_fragment": "  | m, 1 => (-1) ^ m / (m + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "B(m,n)=B(m+1,n-1)+B(m,n-1)\\quad(n\\ge m+2).",
+      "id": "recurrence",
+      "lean_fragment": "  | m, k + 2 => curtzA189733Triangle m (k + 1) + curtzA189733Triangle (m + 1) k\ntermination_by _ k => k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a(n)$ be the positive denominator of $B(0,n)$ in lowest terms, with $a(n)=1$ when $B(0,n)=0$.",
+      "id": "reduced-denominator",
+      "lean_fragment": "def curtzA189733Denominator (n : ℕ) : ℕ := (curtzA189733Triangle 0 n).den",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every natural number $k$, including $0$,",
+      "id": "natural-block-index",
+      "lean_fragment": "  ∀ k : ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{aligned}\n(a(6k),a(6k+1),a(6k+2),a(6k+3),a(6k+4),a(6k+5))\\\\\n={}&(1,3k+1,2k+1,3k+2,1,6k+6).\n\\end{aligned}\n$$",
+      "id": "six-residue-equality",
+      "lean_fragment": "    (curtzA189733Denominator (6 * k), curtzA189733Denominator (6 * k + 1),\n      curtzA189733Denominator (6 * k + 2), curtzA189733Denominator (6 * k + 3),\n      curtzA189733Denominator (6 * k + 4), curtzA189733Denominator (6 * k + 5)) =\n    (1, 3 * k + 1, 2 * k + 1, 3 * k + 2, 1, 6 * k + 6)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c5047c10990fd0f6cc231e8d9340855fcd8b82da",
+  "reading": {
+    "en": {
+      "contribution": "The target states all six residue formulas as one equality for each natural block index, including zero.",
+      "credit": "Paul Curtz is credited for OEIS A189733. TrureTuring supplied the previously established Lean proof at the fixed upstream revision.",
+      "motivation": "Find the exact positive reduced denominators of the first row of a rational array defined by adjacent rows.",
+      "statement": "Let $B(m,n)$ be the upper triangular array of rational numbers defined for $0\\le m\\le n$ by\n$$\nB(m,m)=0,\\qquad B(m,m+1)=\\frac{(-1)^m}{m+1},\\qquad\nB(m,n)=B(m+1,n-1)+B(m,n-1)\\quad(n\\ge m+2).\n$$\n\nLet $a(n)$ be the positive denominator of $B(0,n)$ in lowest terms, with $a(n)=1$ when $B(0,n)=0$. Prove that for every natural number $k$, including $0$,\n$$\n\\begin{aligned}\n(a(6k),a(6k+1),a(6k+2),a(6k+3),a(6k+4),a(6k+5))\\\\\n={}&(1,3k+1,2k+1,3k+2,1,6k+6).\n\\end{aligned}\n$$",
+      "title": "Curtz's six-residue denominator conjecture (OEIS A189733)"
+    },
+    "zh": {
+      "contribution": "将六个余数类的分母公式写成对每个自然块下标成立的六元组等式，包含下标零。",
+      "credit": "OEIS A189733 的条目署名为 Paul Curtz。所引 Lean 证明归于固定提交中的 TrureTuring。",
+      "motivation": "这个问题要求从相邻两行的递推定义确定有理数组首行的正最简分母。",
+      "statement": "设 $B(m,n)$ 是定义在 $0\\le m\\le n$ 上的有理数的上三角数组，满足\n$$\nB(m,m)=0,\\qquad B(m,m+1)=\\frac{(-1)^m}{m+1},\\qquad\nB(m,n)=B(m+1,n-1)+B(m,n-1)\\quad(n\\ge m+2).\n$$\n\n令 $a(n)$ 为 $B(0,n)$ 约成最简分数后的正分母，约定 $B(0,n)=0$ 时 $a(n)=1$。证明对每个自然数 $k$（包括 $0$）都有\n$$\n\\begin{aligned}\n(a(6k),a(6k+1),a(6k+2),a(6k+3),a(6k+4),a(6k+5))\\\\\n={}&(1,3k+1,2k+1,3k+2,1,6k+6).\n\\end{aligned}\n$$",
+      "title": "Curtz 关于六个余数类的分母猜想（OEIS A189733）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-101213-BCE7-curtz-a189733-denominator-conjecture",
+  "review_scope": {
+    "boundary_cases": "Distance zero fixes the diagonal and distance one fixes the adjacent column. Zero rational values have denominator one, and block zero is included.",
+    "correspondence": {
+      "conclusion": "The six-coordinate equality gives all six formulas in their original residue order at each natural block index.",
+      "correspondence": "The adjacent boundary uses parity to replace exponent m+2 by m. The recurrence changes to distance coordinates and the block index is renamed k.",
+      "definitions": "The archived title and MAPLE code define the rational array. The Lean row and distance coordinates give T(m,d) = B(m,m+d), and Rat.den gives the first-row denominator.",
+      "hypotheses": "All indices are natural, including zero. The array recurrence applies from column m+2 onward in row m.",
+      "reviewer": "site-review-QdugCthMkBXceVQfKMW4qvzhriNMoi61YKtLMCi7R-k",
+      "scope": "This target covers Curtz’s full six-formula denominator conjecture. Its first-row numerator observation is recorded separately, and its denominator recurrence follows from the six formulas.",
+      "source_statement": "OEIS A189733, FORMULA first paragraph, labels the six reduced-denominator formulas beginning with a(6*n)=1 as a conjecture."
+    },
+    "dependencies": "The target uses Mathlib rationals and natural index arithmetic. The historical credit for the formal proof is the fixed TrureTuring declaration result.",
+    "domains": "The array entries are rational. The row, column, distance, denominator and block indices in their respective definitions are natural numbers.",
+    "nonvacuity": "The recurrence determines an entry in every allowed position using strictly smaller distances, and the archived first block supplies instances for all six residue classes.",
+    "preparer": "site-publication-c5047c10990fd0f6cc231e8d9340855fcd8b82da",
+    "reviewer": "site-review-QdugCthMkBXceVQfKMW4qvzhriNMoi61YKtLMCi7R-k",
+    "source_sha256": "cad9e56ba83ac3f94501a33000b21fc2404602391e5a4dd4979941e716ddae9a",
+    "target_digest": "35d385b943d07af6afe06d0c72fb7cbb66ae63c11276f098ba80313f658ea343"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Curtz"
+    ],
+    "locator": "A189733, FORMULA (%F), first paragraph, the six identities beginning “Conjecture: a(6*n)=1”. The sequence name and MAPLE give the array and its boundary cases. OFFSET starts the sequence at zero.",
+    "path": "README.md",
+    "prior_credit": "The TrureTuring team formally proved the six reduced-denominator identities for all natural indices in D5.S1.Recurrence.Residue.OEISA189733DenominatorConjecture.result at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "c5047c10990fd0f6cc231e8d9340855fcd8b82da",
+    "sha256": "cad9e56ba83ac3f94501a33000b21fc2404602391e5a4dd4979941e716ddae9a"
+  },
+  "source_digest": "cad9e56ba83ac3f94501a33000b21fc2404602391e5a4dd4979941e716ddae9a",
+  "sources": {
+    "README.md": {
+      "sha256": "cad9e56ba83ac3f94501a33000b21fc2404602391e5a4dd4979941e716ddae9a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Rat.Lemmas\n\n/-- The entry at row m and column m + k of the upper triangular array. -/\ndef curtzA189733Triangle : ℕ → ℕ → ℚ\n  | _, 0 => 0\n  | m, 1 => (-1) ^ m / (m + 1)\n  | m, k + 2 => curtzA189733Triangle m (k + 1) + curtzA189733Triangle (m + 1) k\ntermination_by _ k => k\n\n/-- The positive reduced denominator in row zero. -/\ndef curtzA189733Denominator (n : ℕ) : ℕ := (curtzA189733Triangle 0 n).den\n\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ,\n    (curtzA189733Denominator (6 * k), curtzA189733Denominator (6 * k + 1),\n      curtzA189733Denominator (6 * k + 2), curtzA189733Denominator (6 * k + 3),\n      curtzA189733Denominator (6 * k + 4), curtzA189733Denominator (6 * k + 5)) =\n    (1, 3 * k + 1, 2 * k + 1, 3 * k + 2, 1, 6 * k + 6)\n",
+    "state": "preparing",
+    "target_digest": "35d385b943d07af6afe06d0c72fb7cbb66ae63c11276f098ba80313f658ea343"
+  },
+  "target_id": "proposition"
+}

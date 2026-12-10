@@ -24,6 +24,30 @@
           "value": "数组由涉及相邻两行的递推式定义，猜想则给出了六个余类中每项的精确最简分母。"
         }
       },
+      "review": {
+        "boundary_cases": "Distance zero fixes the diagonal and distance one fixes the adjacent column. Zero rational values have denominator one, and block zero is included.",
+        "correspondence": {
+          "conclusion": "The six-coordinate equality gives all six formulas in their original residue order at each natural block index.",
+          "correspondence": "The adjacent boundary uses parity to replace exponent m+2 by m. The recurrence changes to distance coordinates and the block index is renamed k.",
+          "definitions": "The archived title and MAPLE code define the rational array. The Lean row and distance coordinates give T(m,d) = B(m,m+d), and Rat.den gives the first-row denominator.",
+          "hypotheses": "All indices are natural, including zero. The array recurrence applies from column m+2 onward in row m.",
+          "reviewer": "site-review-QdugCthMkBXceVQfKMW4qvzhriNMoi61YKtLMCi7R-k",
+          "scope": "This target covers Curtz’s full six-formula denominator conjecture. Its first-row numerator observation is recorded separately, and its denominator recurrence follows from the six formulas.",
+          "source_statement": "OEIS A189733, FORMULA first paragraph, labels the six reduced-denominator formulas beginning with a(6*n)=1 as a conjecture."
+        },
+        "dependencies": "The target uses Mathlib rationals and natural index arithmetic. The historical credit for the formal proof is the fixed TrureTuring declaration result.",
+        "domains": "The array entries are rational. The row, column, distance, denominator and block indices in their respective definitions are natural numbers.",
+        "evidence": {
+          "audit_sha256": "882d8fe2afc944893a3bfb8f39148936fda9f81783939886d612bedde8102bc4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "835368950158b486c747e4bd3de1fc3b60ea0c55785f994cf2b8c365dc6a90b5"
+        },
+        "nonvacuity": "The recurrence determines an entry in every allowed position using strictly smaller distances, and the archived first block supplies instances for all six residue classes.",
+        "preparer": "site-publication-c5047c10990fd0f6cc231e8d9340855fcd8b82da",
+        "reviewer": "site-review-QdugCthMkBXceVQfKMW4qvzhriNMoi61YKtLMCi7R-k",
+        "source_sha256": "cad9e56ba83ac3f94501a33000b21fc2404602391e5a4dd4979941e716ddae9a",
+        "target_digest": "35d385b943d07af6afe06d0c72fb7cbb66ae63c11276f098ba80313f658ea343"
+      },
       "source": {
         "authors": [
           "Paul Curtz"
@@ -34,7 +58,7 @@
         "revision": "c5047c10990fd0f6cc231e8d9340855fcd8b82da",
         "sha256": "cad9e56ba83ac3f94501a33000b21fc2404602391e5a4dd4979941e716ddae9a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "35d385b943d07af6afe06d0c72fb7cbb66ae63c11276f098ba80313f658ea343"
     }
   }
