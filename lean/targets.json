@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-101213-BCE7-curtz-a189733-denominator-conjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $B(m,n)$ be the upper triangular array of rational numbers defined for $0\\le m\\le n$ by\n$$\nB(m,m)=0,\\qquad B(m,m+1)=\\frac{(-1)^m}{m+1},\\qquad\nB(m,n)=B(m+1,n-1)+B(m,n-1)\\quad(n\\ge m+2).\n$$\n\nLet $a(n)$ be the positive denominator of $B(0,n)$ in lowest terms, with $a(n)=1$ when $B(0,n)=0$. Prove that for every natural number $k$, including $0$,\n$$\n\\begin{aligned}\n(a(6k),a(6k+1),a(6k+2),a(6k+3),a(6k+4),a(6k+5))\\\\\n={}&(1,3k+1,2k+1,3k+2,1,6k+6).\n\\end{aligned}\n$$",
+          "title": "Curtz's six-residue denominator conjecture (OEIS A189733)",
+          "value": "The formulas give the exact reduced denominators in all six residue classes even though the array is defined by a recurrence involving adjacent rows."
+        },
+        "zh": {
+          "statement": "设 $B(m,n)$ 是定义在 $0\\le m\\le n$ 上的有理数的上三角数组，满足\n$$\nB(m,m)=0,\\qquad B(m,m+1)=\\frac{(-1)^m}{m+1},\\qquad\nB(m,n)=B(m+1,n-1)+B(m,n-1)\\quad(n\\ge m+2).\n$$\n\n令 $a(n)$ 为 $B(0,n)$ 约成最简分数后的正分母，约定 $B(0,n)=0$ 时 $a(n)=1$。证明对每个自然数 $k$（包括 $0$）都有\n$$\n\\begin{aligned}\n(a(6k),a(6k+1),a(6k+2),a(6k+3),a(6k+4),a(6k+5))\\\\\n={}&(1,3k+1,2k+1,3k+2,1,6k+6).\n\\end{aligned}\n$$",
+          "title": "Curtz 关于六个余数类的分母猜想（OEIS A189733）",
+          "value": "数组由涉及相邻两行的递推式定义，猜想则给出了六个余类中每项的精确最简分母。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul Curtz"
+        ],
+        "locator": "A189733, FORMULA (%F), first paragraph, the six identities beginning “Conjecture: a(6*n)=1”. The sequence name and MAPLE give the array and its boundary cases. OFFSET starts the sequence at zero.",
+        "path": "README.md",
+        "prior_credit": "The TrureTuring team formally proved the six reduced-denominator identities for all natural indices in D5.S1.Recurrence.Residue.OEISA189733DenominatorConjecture.result at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "c5047c10990fd0f6cc231e8d9340855fcd8b82da",
+        "sha256": "cad9e56ba83ac3f94501a33000b21fc2404602391e5a4dd4979941e716ddae9a"
+      },
+      "state": "preparing",
+      "target_digest": "35d385b943d07af6afe06d0c72fb7cbb66ae63c11276f098ba80313f658ea343"
+    }
+  }
 }
